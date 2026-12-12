@@ -33,7 +33,7 @@
     </div>
 
     <div class="intro-image reveal">
-      <img src="/Car/images/car1.avif" alt="Car Image">
+      <img src="images/car1.avif" alt="Car Image">
     </div>
   </section>
 
@@ -55,10 +55,13 @@
 
   <!-- Scroll Reveal Script -->
   <script>
+    // Set up scroll-reveal effects after the page markup has loaded.
     document.addEventListener("DOMContentLoaded", () => {
       const revealElements = document.querySelectorAll(".reveal");
 
+      // Reveal each element as it enters the viewport and stop observing it afterward.
       const observer = new IntersectionObserver((entries, observer) => {
+        // Process visibility updates for the observed elements.
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("active");
@@ -67,6 +70,7 @@
         });
       }, { threshold: 0.2 });
 
+      // Register each revealable page element with the observer.
       revealElements.forEach(el => observer.observe(el));
     });
   </script>
